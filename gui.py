@@ -29,10 +29,6 @@ BIRU = "#1f6feb"
 BIRU_GELAP = "#1757b8"
 ORANYE = "#f08c2e"
 
-# ----- Akun login -----
-USERNAME = "admin"
-PASSWORD = "admin"
-
 # Daftar id riwayat, urutannya sama dengan baris di kotak riwayat
 daftar_id = []
 
@@ -256,41 +252,7 @@ def ekspor_csv():
     messagebox.showinfo("Berhasil", "Riwayat berhasil diekspor.")
 
 
-def tampilkan_login():
-    berhasil = []
-
-    jendela_login = tk.Tk()
-    jendela_login.title("Login")
-    jendela_login.geometry("340x300")
-    jendela_login.configure(bg=BG)
-
-    def coba_masuk():
-        if entry_user.get() == USERNAME and entry_pass.get() == PASSWORD:
-            berhasil.append(True)
-            jendela_login.destroy()
-        else:
-            messagebox.showerror("Login gagal", "Username atau password salah.")
-
-    tk.Label(jendela_login, text="Login Admin", font=("Segoe UI", 18, "bold"), bg=BG, fg=TEKS).pack(pady=(20, 10))
-    tk.Label(jendela_login, text="Username", font=("Segoe UI", 11), bg=BG, fg=TEKS).pack()
-    entry_user = buat_input(jendela_login, "", 20)
-    entry_user.pack(ipady=4, pady=(2, 10))
-    tk.Label(jendela_login, text="Password", font=("Segoe UI", 11), bg=BG, fg=TEKS).pack()
-    entry_pass = buat_input(jendela_login, "", 20)
-    entry_pass.config(show="*")
-    entry_pass.pack(ipady=4, pady=(2, 14))
-    entry_user.bind("<Return>", lambda event: coba_masuk())
-    entry_pass.bind("<Return>", lambda event: coba_masuk())
-    buat_tombol(jendela_login, "Masuk", coba_masuk).pack()
-
-    jendela_login.mainloop()
-    return len(berhasil) > 0
-
-
 buat_tabel()
-
-if not tampilkan_login():
-    raise SystemExit
 
 jendela = tk.Tk()
 jendela.title("Subnet Calculator")

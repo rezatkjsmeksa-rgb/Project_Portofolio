@@ -5,13 +5,12 @@ Subnet Calculator adalah aplikasi Python untuk menghitung dan membagi subnet jar
 ## Fitur
 
 - **Hitung Subnet**: menampilkan network address, broadcast address, subnet mask, range host, dan jumlah host. Prefix /31 dan /32 ditangani secara khusus.
-- **Konversi**: menyediakan fitur konversi format alamat dan informasi subnet jaringan.
+- **Konversi**: mengubah prefix (misalnya 24) menjadi subnet mask atau sebaliknya, lengkap dengan bentuk biner dan jumlah host.
 - **Bagi Subnet**: membagi satu jaringan menjadi beberapa subnet dengan ukuran yang sama.
 - **VLSM (Variable Length Subnet Mask)**: membagi jaringan menjadi beberapa subnet dengan kebutuhan jumlah host yang berbeda-beda agar penggunaan alamat IP lebih efisien.
 - **Tampilan Biner**: menampilkan network address dan subnet mask dalam bentuk bilangan biner untuk membantu memahami pembagian jaringan.
 - **Cek IP**: memeriksa apakah sebuah IP termasuk dalam jaringan tertentu, beserta jenisnya (Private atau Public).
 - **Riwayat**: setiap perhitungan tersimpan otomatis di database SQLite. Riwayat bisa dihapus satu per satu atau semuanya, serta diekspor ke file CSV.
-- **Login Admin**: aplikasi hanya bisa dibuka setelah pengguna melakukan login.
 - **Dua Versi Tampilan**: menyediakan antarmuka jendela (Tkinter) dan antarmuka terminal dengan menu teks.
 
 ## Teknologi
@@ -28,7 +27,7 @@ Subnet Calculator adalah aplikasi Python untuk menghitung dan membagi subnet jar
 |---|---|
 | `kalkulator.py` | Logika perhitungan subnet |
 | `database.py` | Menyimpan, membaca, dan menghapus riwayat (SQLite) |
-| `gui.py` | Tampilan jendela dan login |
+| `gui.py` | Tampilan jendela (Tkinter) |
 | `Main.py` | Versi terminal dengan menu teks |
 
 Logika perhitungan dipisahkan dari tampilan, sehingga fungsi yang sama dapat digunakan oleh versi jendela maupun versi terminal.
@@ -36,6 +35,20 @@ Logika perhitungan dipisahkan dari tampilan, sehingga fungsi yang sama dapat dig
 ## Dokumentasi
 
 Alur program (diagram Mermaid, pseudocode, dan pembagian file) dijelaskan di [`docs/alur-program.md`](docs/alur-program.md).
+
+## Screenshot
+
+| Hitung Subnet | Bagi Subnet |
+|---|---|
+| ![Hitung Subnet](docs/screenshot/hitung-subnet.png) | ![Bagi Subnet](docs/screenshot/bagi-subnet.png) |
+
+| Cek IP | Konversi |
+|---|---|
+| ![Cek IP](docs/screenshot/cek-ip.png) | ![Konversi](docs/screenshot/konversi.png) |
+
+| VLSM | Riwayat |
+|---|---|
+| ![VLSM](docs/screenshot/vlsm.png) | ![Riwayat](docs/screenshot/riwayat.png) |
 
 ## Cara Menjalankan
 

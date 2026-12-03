@@ -7,15 +7,11 @@ Dokumen ini menjelaskan alur program **Subnet Calculator**: dari mana program di
 ```mermaid
 flowchart TD
     A([Mulai]) --> B["Siapkan database<br/>buat_tabel()"]
-    B --> C[Tampilkan jendela login]
-    C --> D{Login benar?}
-    D -- Tidak --> E["Pesan gagal<br/>ulangi login"]
-    E --> C
-    D -- Ya --> F["Tampilkan jendela utama<br/>6 tab fitur"]
-    F --> G["Pakai fitur<br/>Hitung, Bagi, Cek, VLSM, dll."]
-    G --> H{Jendela ditutup?}
-    H -- Tidak --> G
-    H -- Ya --> I([Selesai])
+    B --> C["Tampilkan jendela utama<br/>6 tab fitur"]
+    C --> D["Pakai fitur<br/>Hitung, Bagi, Cek, Konversi, VLSM, Riwayat"]
+    D --> E{Jendela ditutup?}
+    E -- Tidak --> D
+    E -- Ya --> F([Selesai])
 ```
 
 ## 2. Alur proses Hitung Subnet
@@ -37,22 +33,16 @@ flowchart TD
 
 | Unsur | Penjelasan |
 |---|---|
-| **Awal program** | `gui.py` dijalankan, `buat_tabel()` menyiapkan database `riwayat.db`, lalu jendela login muncul. |
-| **Percabangan (if/else)** | Login memeriksa kecocokan username dan password. Setiap fitur memakai `try` dan `except` untuk memeriksa apakah input valid atau menimbulkan `ValueError`. |
-| **Perulangan** | Login diulang selama salah. Jendela utama terus menunggu aksi pengguna lewat `mainloop()` sampai ditutup. Pada versi terminal (`Main.py`), `while True` menampilkan menu berulang sampai memilih Keluar. |
-| **Akhir program** | Program selesai saat jendela utama ditutup, atau saat jendela login ditutup tanpa masuk (`SystemExit`). |
+| **Awal program** | `gui.py` dijalankan, `buat_tabel()` menyiapkan database `riwayat.db`, lalu jendela utama muncul. |
+| **Percabangan (if/else)** | Setiap fitur memakai `try` dan `except` untuk memeriksa apakah input valid atau menimbulkan `ValueError`. |
+| **Perulangan** | Jendela utama terus menunggu aksi pengguna lewat `mainloop()` sampai ditutup. Pada versi terminal (`Main.py`), `while True` menampilkan menu berulang sampai memilih Keluar. |
+| **Akhir program** | Program selesai saat jendela utama ditutup. |
 
 ## 4. Pseudocode
 
 ```text
 MULAI
   siapkan database
-  ULANGI sampai login benar atau jendela login ditutup
-    tampilkan jendela login
-    JIKA username dan password cocok
-      lanjut
-    JIKA TIDAK
-      tampilkan pesan gagal
   tampilkan jendela utama
   ULANGI sampai jendela ditutup
     tunggu pengguna memilih fitur
@@ -68,7 +58,7 @@ SELESAI
 
 | File | Peran dalam alur |
 |---|---|
-| `gui.py` | Tampilan jendela, login, dan penghubung ke fungsi lain |
+| `gui.py` | Tampilan jendela dan penghubung ke fungsi lain |
 | `Main.py` | Versi terminal dengan menu teks |
 | `kalkulator.py` | Logika perhitungan (`hitung_subnet`, `bagi_subnet`, `cek_ip`, `konversi_mask`, `vlsm`) |
 | `database.py` | Menyimpan, membaca, dan menghapus riwayat di SQLite |

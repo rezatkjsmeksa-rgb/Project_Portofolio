@@ -8,7 +8,7 @@ def hitung_host(jaringan):
         return 1
     if prefix == 31:
         return 2
-    return jaringan.num_addresses - 2
+    return jaringan.num_addresses - 4
 
 
 def ke_biner(alamat):
